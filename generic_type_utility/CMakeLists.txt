@@ -33,7 +33,7 @@ elseif(${ROS_DISTRO} STREQUAL "jazzy")
   add_compile_definitions(ROS_DISTRO_JAZZY)
 endif()
 
-target_link_libraries(${PROJECT_NAME} yaml-cpp)
+target_link_libraries(${PROJECT_NAME} PUBLIC yaml-cpp)
 
 ament_auto_add_executable(print
   src/examples/print.cpp
