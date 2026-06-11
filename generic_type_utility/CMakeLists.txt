@@ -33,15 +33,17 @@ elseif(${ROS_DISTRO} STREQUAL "jazzy")
   add_compile_definitions(ROS_DISTRO_JAZZY)
 endif()
 
-target_link_libraries(${PROJECT_NAME} PUBLIC yaml-cpp)
+target_link_libraries(${PROJECT_NAME} yaml-cpp)
 
 ament_auto_add_executable(print
   src/examples/print.cpp
 )
+target_link_libraries(print yaml-cpp)
 
 ament_auto_add_executable(check
   src/examples/check.cpp
 )
+target_link_libraries(check yaml-cpp)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
